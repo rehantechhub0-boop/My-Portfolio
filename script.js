@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initVideoCover();
   initWorkFilter();
   initProjectLightbox();
+  initPackageSelector();
   initFaqAccordion();
   initBrandModal();
   initCopyEmail();
@@ -242,7 +243,33 @@ function initWorkFilter() {
 }
 
 /* --------------------------------------------------------------------------
- * 6. COMPACT FAQ ACCORDION
+ * 7B. SERVICE PACKAGE AUTO-SELECT -> CONTACT FORM (#packages)
+ * -------------------------------------------------------------------------- */
+function initPackageSelector() {
+  const buttons = document.querySelectorAll(".package-btn[data-select-service]");
+  const serviceSelect = document.getElementById("service");
+  const contactSection = document.getElementById("contact");
+  const nameInput = document.getElementById("full-name");
+
+  if (!buttons.length || !serviceSelect || !contactSection) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetService = btn.dataset.selectService;
+      if (targetService) {
+        serviceSelect.value = targetService;
+        serviceSelect.dispatchEvent(new Event("change"));
+      }
+      contactSection.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => {
+        nameInput?.focus({ preventScroll: true });
+      }, 450);
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+ * 8. COMPACT FAQ ACCORDION
  * -------------------------------------------------------------------------- */
 function initFaqAccordion() {
   const triggers = document.querySelectorAll(".faq-trigger");
