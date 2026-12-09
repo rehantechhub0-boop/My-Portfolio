@@ -7,19 +7,93 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initBouncingBubbles();
   initMobileOverlay();
   initScrollSpy();
   initScrollReveal();
   initVideoCover();
   initWorkFilter();
   initProjectLightbox();
-  initPackageSelector();
   initFaqAccordion();
   initBrandModal();
   initCopyEmail();
   initContactForm();
   initScrollTop();
 });
+
+/* --------------------------------------------------------------------------
+ * 0. LIVE PHYSICS WALL-BOUNCING BUBBLES (60 FPS translate3d ONLY)
+ * Bubbles drift, fall gently, and bounce realistically off all 4 screen edges.
+ * -------------------------------------------------------------------------- */
+function initBouncingBubbles() {
+  const bubbleEls = Array.from(document.querySelectorAll(".bg-bubbles .bubble"));
+  if (!bubbleEls.length) return;
+
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (prefersReduced) return;
+
+  const state = bubbleEls.map((el, idx) => {
+    const size = el.offsetWidth || 320;
+    const speeds = [
+      { vx: 1.15, vy: 0.9 },
+      { vx: -1.05, vy: 1.15 },
+      { vx: 0.95, vy: -1.0 },
+      { vx: -1.25, vy: -0.85 },
+    ];
+    const startPositions = [
+      { x: 40, y: 40 },
+      { x: Math.max(80, window.innerWidth - size - 60), y: 120 },
+      { x: Math.max(40, window.innerWidth * 0.25), y: Math.max(80, window.innerHeight - size - 60) },
+      { x: Math.max(80, window.innerWidth * 0.65), y: Math.max(60, window.innerHeight * 0.45) },
+    ];
+
+    return {
+      el,
+      size,
+      x: startPositions[idx % startPositions.length].x,
+      y: startPositions[idx % startPositions.length].y,
+      vx: speeds[idx % speeds.length].vx,
+      vy: speeds[idx % speeds.length].vy,
+    };
+  });
+
+  const tick = () => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+
+    for (let i = 0; i < state.length; i++) {
+      const b = state[i];
+
+      b.vy += 0.012;
+      b.x += b.vx;
+      b.y += b.vy;
+
+      if (b.x <= -b.size * 0.2) {
+        b.x = -b.size * 0.2;
+        b.vx = Math.abs(b.vx);
+      } else if (b.x >= vw - b.size * 0.8) {
+        b.x = vw - b.size * 0.8;
+        b.vx = -Math.abs(b.vx);
+      }
+
+      if (b.y <= -b.size * 0.2) {
+        b.y = -b.size * 0.2;
+        b.vy = Math.abs(b.vy);
+      } else if (b.y >= vh - b.size * 0.8) {
+        b.y = vh - b.size * 0.8;
+        b.vy = -Math.max(1.4, Math.min(2.4, Math.abs(b.vy)));
+      }
+
+      b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+    }
+
+    requestAnimationFrame(tick);
+  };
+
+  requestAnimationFrame(tick);
+}
 
 /* --------------------------------------------------------------------------
  * 1. MOBILE FULLSCREEN NAVIGATION OVERLAY
@@ -59,7 +133,7 @@ function initMobileOverlay() {
  * -------------------------------------------------------------------------- */
 function initScrollSpy() {
   const sections = document.querySelectorAll("main section[id]");
-  const links = document.querySelectorAll(".nav-link, .mobile-overlay-link");
+  const links = document.querySelectorAll(".dock-link, .mobile-overlay-link");
   if (!sections.length || !links.length) return;
 
   const observer = new IntersectionObserver(
@@ -168,33 +242,7 @@ function initWorkFilter() {
 }
 
 /* --------------------------------------------------------------------------
- * 7B. SERVICE PACKAGE AUTO-SELECT -> CONTACT FORM (#packages)
- * -------------------------------------------------------------------------- */
-function initPackageSelector() {
-  const buttons = document.querySelectorAll(".package-btn[data-select-service]");
-  const serviceSelect = document.getElementById("service");
-  const contactSection = document.getElementById("contact");
-  const nameInput = document.getElementById("full-name");
-
-  if (!buttons.length || !serviceSelect || !contactSection) return;
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetService = btn.dataset.selectService;
-      if (targetService) {
-        serviceSelect.value = targetService;
-        serviceSelect.dispatchEvent(new Event("change"));
-      }
-      contactSection.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => {
-        nameInput?.focus({ preventScroll: true });
-      }, 450);
-    });
-  });
-}
-
-/* --------------------------------------------------------------------------
- * 8. COMPACT FAQ ACCORDION
+ * 6. COMPACT FAQ ACCORDION
  * -------------------------------------------------------------------------- */
 function initFaqAccordion() {
   const triggers = document.querySelectorAll(".faq-trigger");
@@ -469,9 +517,6 @@ function initContactForm() {
   const nameInput = document.getElementById("full-name");
   const emailInput = document.getElementById("email");
   const serviceSelect = document.getElementById("service");
-  const replyChannelSelect = document.getElementById("reply-channel");
-  const whatsappWrap = document.getElementById("client-whatsapp-wrap");
-  const whatsappInput = document.getElementById("client-whatsapp");
   const messageInput = document.getElementById("message");
   const auditCheckbox = document.getElementById("free-audit");
   const charCounter = document.getElementById("char-counter");
@@ -552,33 +597,6 @@ function initContactForm() {
     return setValidity(messageInput, "message-error", true);
   };
 
-  const checkWhatsapp = () => {
-    if (!replyChannelSelect || replyChannelSelect.value !== "WhatsApp" || !whatsappInput) {
-      return true;
-    }
-    const digits = whatsappInput.value.replace(/\D/g, "");
-    if (digits.length < 7) {
-      return setValidity(
-        whatsappInput,
-        "whatsapp-error",
-        false,
-        "Please enter a valid WhatsApp number (min 7 digits)."
-      );
-    }
-    return setValidity(whatsappInput, "whatsapp-error", true);
-  };
-
-  replyChannelSelect?.addEventListener("change", () => {
-    const isWa = replyChannelSelect.value === "WhatsApp";
-    if (whatsappWrap) whatsappWrap.hidden = !isWa;
-    if (!isWa && whatsappInput) {
-      whatsappInput.classList.remove("is-valid", "is-invalid");
-      const err = document.getElementById("whatsapp-error");
-      if (err) err.textContent = "";
-    }
-  });
-
-  whatsappInput?.addEventListener("input", checkWhatsapp);
   nameInput.addEventListener("input", checkName);
   emailInput.addEventListener("input", checkEmail);
   serviceSelect.addEventListener("change", checkService);
@@ -587,7 +605,7 @@ function initContactForm() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const valid =
-      checkName() & checkEmail() & checkService() & checkWhatsapp() & checkMessage();
+      checkName() & checkEmail() & checkService() & checkMessage();
 
     if (!valid) {
       form.querySelector(".is-invalid")?.focus();
@@ -597,15 +615,12 @@ function initContactForm() {
     const name = nameInput.value.trim();
     const email = emailInput.value.trim();
     const service = serviceSelect.value.trim();
-    const replyChannel = replyChannelSelect?.value || "Email";
-    const clientWhatsapp =
-      replyChannel === "WhatsApp" && whatsappInput ? whatsappInput.value.trim() : "";
     const message = messageInput.value.trim();
     const wantsAudit = Boolean(auditCheckbox?.checked);
 
     const subject = encodeURIComponent(`Project Inquiry: ${service} — ${name}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nService: ${service}\nPreferred Reply Channel: ${replyChannel}${clientWhatsapp ? `\nClient WhatsApp: ${clientWhatsapp}` : ""}\nFree 2-Min Video Audit: ${wantsAudit ? "Yes, requested" : "No"}\n\nDetails:\n${message}`
+      `Name: ${name}\nEmail: ${email}\nService: ${service}\nFree 2-Min Video Audit: ${wantsAudit ? "Yes, requested" : "No"}\n\nDetails:\n${message}`
     );
 
     if (mailtoFallback) {
@@ -613,13 +628,9 @@ function initContactForm() {
     }
 
     if (confirmedText) {
-      const replyNote =
-        replyChannel === "WhatsApp" && clientWhatsapp
-          ? ` We will reply on your WhatsApp (${clientWhatsapp}) or email.`
-          : "";
       confirmedText.textContent = wantsAudit
-        ? `Thanks, ${name}. Your inquiry for ${service} (with free 2-minute video audit) is validated.${replyNote}`
-        : `Thanks, ${name}. Your inquiry for ${service} is validated.${replyNote}`;
+        ? `Thanks, ${name}. Your inquiry for ${service} (including your free 2-minute video audit request) is validated and ready to send to rehan.techhub0@gmail.com.`
+        : `Thanks, ${name}. Your inquiry for ${service} is validated and ready to send to rehan.techhub0@gmail.com.`;
     }
 
     form.hidden = true;
@@ -628,13 +639,11 @@ function initContactForm() {
 
   resetBtn?.addEventListener("click", () => {
     form.reset();
-    if (whatsappWrap) whatsappWrap.hidden = true;
-    [nameInput, emailInput, serviceSelect, whatsappInput, messageInput].forEach((el) => {
-      if (!el) return;
+    [nameInput, emailInput, serviceSelect, messageInput].forEach((el) => {
       el.classList.remove("is-valid", "is-invalid");
       el.removeAttribute("aria-invalid");
     });
-    ["full-name-error", "email-error", "service-error", "whatsapp-error", "message-error"].forEach(
+    ["full-name-error", "email-error", "service-error", "message-error"].forEach(
       (id) => {
         const el = document.getElementById(id);
         if (el) el.textContent = "";
