@@ -846,7 +846,7 @@
             </label>
 
             <button type="submit" class="btn-accent-lg btn-submit">
-              <span>Send Inquiry</span>
+              <span>Send via WhatsApp</span>
               <span aria-hidden="true">&#8599;</span>
             </button>
           </form>
@@ -854,11 +854,20 @@
           <!-- Polished Confirmation State -->
           <div class="form-confirmed" id="form-confirmed" hidden aria-live="polite">
             <div class="confirmed-badge">&#10003;</div>
-            <h3>Inquiry Validated &amp; Ready</h3>
+            <h3>Inquiry Ready on WhatsApp</h3>
             <p id="confirmed-text"></p>
             <div class="confirmed-actions">
-              <a href="mailto:rehan.techhub0@gmail.com" id="mailto-fallback" class="btn-accent-lg">
-                Open Email App &#8599;
+              <a
+                href="https://wa.me/923427883728"
+                id="whatsapp-direct-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-accent-lg"
+              >
+                Open WhatsApp &#8599;
+              </a>
+              <a href="mailto:rehan.techhub0@gmail.com" id="mailto-fallback" class="btn-secondary">
+                Open Email App
               </a>
               <button type="button" id="reset-form-btn" class="btn-secondary">
                 Send Another

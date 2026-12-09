@@ -523,8 +523,11 @@ function initContactForm() {
 
   const confirmedPanel = document.getElementById("form-confirmed");
   const confirmedText = document.getElementById("confirmed-text");
+  const whatsappDirectLink = document.getElementById("whatsapp-direct-link");
   const mailtoFallback = document.getElementById("mailto-fallback");
   const resetBtn = document.getElementById("reset-form-btn");
+
+  const WHATSAPP_NUMBER = "923427883728";
 
   const MIN_CHARS = 15;
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -618,10 +621,17 @@ function initContactForm() {
     const message = messageInput.value.trim();
     const wantsAudit = Boolean(auditCheckbox?.checked);
 
+    const plainText = `Hello Muhammad Rehan,\n\n*New Project Inquiry*\n• *Name:* ${name}\n• *Email:* ${email}\n• *Service:* ${service}\n• *Free 2-Min Video Audit:* ${wantsAudit ? "Yes, requested" : "No"}\n\n*Project Details:*\n${message}`;
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(plainText)}`;
+
     const subject = encodeURIComponent(`Project Inquiry: ${service} — ${name}`);
     const body = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\nService: ${service}\nFree 2-Min Video Audit: ${wantsAudit ? "Yes, requested" : "No"}\n\nDetails:\n${message}`
     );
+
+    if (whatsappDirectLink) {
+      whatsappDirectLink.href = waUrl;
+    }
 
     if (mailtoFallback) {
       mailtoFallback.href = `mailto:rehan.techhub0@gmail.com?subject=${subject}&body=${body}`;
@@ -629,12 +639,14 @@ function initContactForm() {
 
     if (confirmedText) {
       confirmedText.textContent = wantsAudit
-        ? `Thanks, ${name}. Your inquiry for ${service} (including your free 2-minute video audit request) is validated and ready to send to rehan.techhub0@gmail.com.`
-        : `Thanks, ${name}. Your inquiry for ${service} is validated and ready to send to rehan.techhub0@gmail.com.`;
+        ? `Thanks, ${name}! Your inquiry for ${service} (including the free 2-minute video audit) is ready. Click "Open WhatsApp" if it didn't open automatically.`
+        : `Thanks, ${name}! Your inquiry for ${service} is ready. Click "Open WhatsApp" if it didn't open automatically.`;
     }
 
     form.hidden = true;
     if (confirmedPanel) confirmedPanel.hidden = false;
+
+    window.open(waUrl, "_blank", "noopener,noreferrer");
   });
 
   resetBtn?.addEventListener("click", () => {
