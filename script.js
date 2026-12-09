@@ -7,7 +7,6 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-  initBouncingBubbles();
   initMobileOverlay();
   initScrollSpy();
   initScrollReveal();
@@ -21,80 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initContactForm();
   initScrollTop();
 });
-
-/* --------------------------------------------------------------------------
- * 0. LIVE PHYSICS WALL-BOUNCING BUBBLES (60 FPS translate3d ONLY)
- * Bubbles drift, fall gently, and bounce realistically off all 4 screen edges.
- * -------------------------------------------------------------------------- */
-function initBouncingBubbles() {
-  const bubbleEls = Array.from(document.querySelectorAll(".bg-bubbles .bubble"));
-  if (!bubbleEls.length) return;
-
-  const prefersReduced = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  if (prefersReduced) return;
-
-  const state = bubbleEls.map((el, idx) => {
-    const size = el.offsetWidth || 320;
-    const speeds = [
-      { vx: 1.15, vy: 0.9 },
-      { vx: -1.05, vy: 1.15 },
-      { vx: 0.95, vy: -1.0 },
-      { vx: -1.25, vy: -0.85 },
-    ];
-    const startPositions = [
-      { x: 40, y: 40 },
-      { x: Math.max(80, window.innerWidth - size - 60), y: 120 },
-      { x: Math.max(40, window.innerWidth * 0.25), y: Math.max(80, window.innerHeight - size - 60) },
-      { x: Math.max(80, window.innerWidth * 0.65), y: Math.max(60, window.innerHeight * 0.45) },
-    ];
-
-    return {
-      el,
-      size,
-      x: startPositions[idx % startPositions.length].x,
-      y: startPositions[idx % startPositions.length].y,
-      vx: speeds[idx % speeds.length].vx,
-      vy: speeds[idx % speeds.length].vy,
-    };
-  });
-
-  const tick = () => {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-
-    for (let i = 0; i < state.length; i++) {
-      const b = state[i];
-
-      b.vy += 0.012;
-      b.x += b.vx;
-      b.y += b.vy;
-
-      if (b.x <= -b.size * 0.2) {
-        b.x = -b.size * 0.2;
-        b.vx = Math.abs(b.vx);
-      } else if (b.x >= vw - b.size * 0.8) {
-        b.x = vw - b.size * 0.8;
-        b.vx = -Math.abs(b.vx);
-      }
-
-      if (b.y <= -b.size * 0.2) {
-        b.y = -b.size * 0.2;
-        b.vy = Math.abs(b.vy);
-      } else if (b.y >= vh - b.size * 0.8) {
-        b.y = vh - b.size * 0.8;
-        b.vy = -Math.max(1.4, Math.min(2.4, Math.abs(b.vy)));
-      }
-
-      b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
-    }
-
-    requestAnimationFrame(tick);
-  };
-
-  requestAnimationFrame(tick);
-}
 
 /* --------------------------------------------------------------------------
  * 1. MOBILE FULLSCREEN NAVIGATION OVERLAY

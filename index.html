@@ -37,28 +37,18 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Futuristic Cyber Perspective Grid -->
-  <div class="cyber-grid-bg" aria-hidden="true"></div>
-
-  <!-- Smooth 60 FPS Floating Gradient Bubbles Background -->
-  <div class="bg-bubbles" aria-hidden="true">
-    <span class="bubble bubble-1"></span>
-    <span class="bubble bubble-2"></span>
-    <span class="bubble bubble-3"></span>
-    <span class="bubble bubble-4"></span>
-  </div>
-
   <!-- Accessibility Skip Link -->
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- =====================================================================
-       FLOATING DOCK NAVIGATION (HEADER)
+       CLEAN STICKY LIGHT GLASS NAVBAR
        ===================================================================== -->
-  <header class="dock-wrapper" id="top">
-    <div class="floating-dock">
+  <header class="site-header" id="top">
+    <div class="container nav-container">
       <!-- Left: MR. Monogram -->
       <a href="#home" class="dock-brand" aria-label="Muhammad Rehan — Home">
         MR<span class="accent-dot">.</span>
+        <span class="brand-tag">Rehan Tech Hub</span>
       </a>
 
       <!-- Center: Desktop Navigation Links -->
@@ -107,12 +97,14 @@
        ===================================================================== -->
   <main id="main-content" class="page-main">
     <!-- ===================================================================
-         SECTION 1: #home — EDITORIAL HERO BENTO (12-COL ASYMMETRIC)
+         SECTION 1: #home — CLEAN LIGHT AGENCY HERO
          =================================================================== -->
-    <section id="home" class="hero-section container">
+    <section id="home" class="hero-section">
+      <div class="hero-ambient-wash" aria-hidden="true"></div>
+      <div class="container">
       <div class="bento-12 hero-bento">
-        <!-- Left (7 Columns): Editorial Headline & Bio -->
-        <div class="col-7 bento-card hero-copy-card reveal">
+        <!-- Left (7 Columns): Open Typographic Hero -->
+        <div class="col-7 hero-copy-open reveal">
           <div class="availability-pill">
             <span class="pulse-dot" aria-hidden="true"></span>
             <span>Available for New Projects — Muzaffargarh, PK</span>
@@ -193,7 +185,7 @@
         </div>
       </div>
 
-      <!-- Infinite Tool Marquee (GPU transform-only animation) -->
+      <!-- Subtle Infinite Tool Marquee -->
       <div class="tool-marquee reveal" aria-label="Tools and Platforms">
         <div class="marquee-track">
           <div class="marquee-group">
@@ -221,6 +213,7 @@
             <span>Search Console</span><i>&bull;</i>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
