@@ -294,12 +294,12 @@ function initProjectLightbox() {
       category: "WordPress",
       images: [
         {
-          src: "assets/project-flavor-wp.png",
+          src: "assets/project-flavor-wp.webp",
           label: "Home Page",
           alt: "Flavor Bazar WordPress Store Home Page",
         },
         // Add more pages for this project here when ready:
-        // { src: "assets/project-flavor-wp-2.png", label: "Menu Page", alt: "..." }
+        // { src: "assets/project-flavor-wp-2.webp", label: "Menu Page", alt: "..." }
       ],
     },
     "flavor-app": {
@@ -307,7 +307,7 @@ function initProjectLightbox() {
       category: "Custom Web",
       images: [
         {
-          src: "assets/project-flavor-app.png",
+          src: "assets/project-flavor-app.webp",
           label: "Storefront",
           alt: "Flavor Bazar Interactive Pizza App Storefront",
         },
@@ -318,7 +318,7 @@ function initProjectLightbox() {
       category: "Custom Web",
       images: [
         {
-          src: "assets/project-mzg.png",
+          src: "assets/project-mzg.webp",
           label: "Directory Home",
           alt: "MZG Connect and Muzaffargarh Hub Directory Home",
         },
