@@ -59,7 +59,7 @@ function initMobileOverlay() {
  * -------------------------------------------------------------------------- */
 function initScrollSpy() {
   const sections = document.querySelectorAll("main section[id]");
-  const links = document.querySelectorAll(".dock-link, .mobile-overlay-link");
+  const links = document.querySelectorAll(".nav-link, .mobile-overlay-link");
   if (!sections.length || !links.length) return;
 
   const observer = new IntersectionObserver(
