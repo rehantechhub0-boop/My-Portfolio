@@ -122,11 +122,7 @@
             Scaling Brands with <em class="serif-accent">Performance Ads</em> &amp; Modern Web.
           </h1>
 
-          <p class="hero-role-typing" aria-live="polite">
-            <span class="role-tag">//</span>
-            <span id="typing-role" class="typing-role-text">Digital Marketing Specialist</span>
-            <span class="typing-caret" aria-hidden="true">_</span>
-          </p>
+          <p class="hero-role-sub">Digital Marketing Specialist &amp; Web Developer</p>
 
           <p class="hero-bio">
             Muhammad Rehan — Digital Marketing Specialist &amp; Web Developer with 2+ years of
@@ -759,6 +755,11 @@
           <div class="package-head">
             <span class="package-tier">Starter Build</span>
             <h3>Website / Storefront</h3>
+            <div class="package-price">
+              <span class="price-prefix">Starting at</span>
+              <strong>$99</strong>
+              <span class="price-unit">one-time</span>
+            </div>
             <p class="package-summary">
               Ideal for businesses needing a fast, mobile-first web presence or online store.
             </p>
@@ -787,6 +788,11 @@
               <span class="package-hot-pill">Ads + Web</span>
             </div>
             <h3>Full-Funnel Growth Bundle</h3>
+            <div class="package-price">
+              <span class="price-prefix">Starting at</span>
+              <strong>$249</strong>
+              <span class="price-unit">ads + web</span>
+            </div>
             <p class="package-summary">
               End-to-end customer acquisition: high-converting website paired with live ad campaigns.
             </p>
@@ -812,6 +818,11 @@
           <div class="package-head">
             <span class="package-tier">Ongoing Scale</span>
             <h3>Ads &amp; Local SEO Care</h3>
+            <div class="package-price">
+              <span class="price-prefix">Starting at</span>
+              <strong>$149</strong>
+              <span class="price-unit">/ month</span>
+            </div>
             <p class="package-summary">
               For active businesses ready to improve local search visibility and scale ad leads.
             </p>
@@ -1062,17 +1073,39 @@
               </div>
             </div>
 
-            <div class="field-wrap">
-              <label for="service">Service Interested In *</label>
-              <select id="service" name="service" required>
-                <option value="">Select a service...</option>
-                <option value="Paid Advertising (Google & Meta Ads)">Paid Advertising (Google &amp; Meta Ads)</option>
-                <option value="WordPress & WooCommerce Store">WordPress &amp; WooCommerce Store</option>
-                <option value="Custom Web Development">Custom Web Development</option>
-                <option value="Local SEO & Analytics">Local SEO &amp; Analytics</option>
-                <option value="Creative & Short-Form Media">Creative &amp; Short-Form Media</option>
-              </select>
-              <span class="field-error" id="service-error" aria-live="polite"></span>
+            <div class="form-row-2">
+              <div class="field-wrap">
+                <label for="service">Service Interested In *</label>
+                <select id="service" name="service" required>
+                  <option value="">Select a service...</option>
+                  <option value="Paid Advertising (Google & Meta Ads)">Paid Advertising (Google &amp; Meta Ads)</option>
+                  <option value="WordPress & WooCommerce Store">WordPress &amp; WooCommerce Store</option>
+                  <option value="Custom Web Development">Custom Web Development</option>
+                  <option value="Local SEO & Analytics">Local SEO &amp; Analytics</option>
+                  <option value="Creative & Short-Form Media">Creative &amp; Short-Form Media</option>
+                </select>
+                <span class="field-error" id="service-error" aria-live="polite"></span>
+              </div>
+
+              <div class="field-wrap">
+                <label for="reply-channel">Preferred Reply Channel</label>
+                <select id="reply-channel" name="replyChannel">
+                  <option value="Email">Email (rehan.techhub0@gmail.com)</option>
+                  <option value="WhatsApp">WhatsApp (Enter your number)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-wrap" id="client-whatsapp-wrap" hidden>
+              <label for="client-whatsapp">Your WhatsApp Number (for reply)</label>
+              <input
+                type="tel"
+                id="client-whatsapp"
+                name="clientWhatsapp"
+                placeholder="e.g. +92 300 1234567"
+                autocomplete="tel"
+              />
+              <span class="field-error" id="whatsapp-error" aria-live="polite"></span>
             </div>
 
             <div class="field-wrap">

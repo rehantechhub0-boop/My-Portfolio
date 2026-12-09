@@ -8,7 +8,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initBouncingBubbles();
-  initTypingRole();
   initMobileOverlay();
   initScrollSpy();
   initScrollReveal();
@@ -95,58 +94,6 @@ function initBouncingBubbles() {
   };
 
   requestAnimationFrame(tick);
-}
-
-/* --------------------------------------------------------------------------
- * 0B. HERO FUTURISTIC TYPING ROLE
- * -------------------------------------------------------------------------- */
-function initTypingRole() {
-  const el = document.getElementById("typing-role");
-  if (!el) return;
-
-  const roles = [
-    "Digital Marketing Specialist",
-    "WordPress & Custom Web Builder",
-    "Google & Meta Ads Strategist",
-  ];
-
-  const prefersReduced = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  if (prefersReduced) {
-    el.textContent = roles[0];
-    return;
-  }
-
-  let roleIdx = 0;
-  let charIdx = roles[0].length;
-  let deleting = true;
-
-  const tick = () => {
-    const word = roles[roleIdx];
-    if (deleting) {
-      charIdx--;
-      el.textContent = word.slice(0, charIdx);
-      if (charIdx === 0) {
-        deleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(tick, 320);
-        return;
-      }
-      setTimeout(tick, 35);
-    } else {
-      charIdx++;
-      el.textContent = word.slice(0, charIdx);
-      if (charIdx === word.length) {
-        deleting = true;
-        setTimeout(tick, 1700);
-        return;
-      }
-      setTimeout(tick, 65);
-    }
-  };
-
-  setTimeout(tick, 1700);
 }
 
 /* --------------------------------------------------------------------------
@@ -597,6 +544,9 @@ function initContactForm() {
   const nameInput = document.getElementById("full-name");
   const emailInput = document.getElementById("email");
   const serviceSelect = document.getElementById("service");
+  const replyChannelSelect = document.getElementById("reply-channel");
+  const whatsappWrap = document.getElementById("client-whatsapp-wrap");
+  const whatsappInput = document.getElementById("client-whatsapp");
   const messageInput = document.getElementById("message");
   const auditCheckbox = document.getElementById("free-audit");
   const charCounter = document.getElementById("char-counter");
@@ -677,6 +627,33 @@ function initContactForm() {
     return setValidity(messageInput, "message-error", true);
   };
 
+  const checkWhatsapp = () => {
+    if (!replyChannelSelect || replyChannelSelect.value !== "WhatsApp" || !whatsappInput) {
+      return true;
+    }
+    const digits = whatsappInput.value.replace(/\D/g, "");
+    if (digits.length < 7) {
+      return setValidity(
+        whatsappInput,
+        "whatsapp-error",
+        false,
+        "Please enter a valid WhatsApp number (min 7 digits)."
+      );
+    }
+    return setValidity(whatsappInput, "whatsapp-error", true);
+  };
+
+  replyChannelSelect?.addEventListener("change", () => {
+    const isWa = replyChannelSelect.value === "WhatsApp";
+    if (whatsappWrap) whatsappWrap.hidden = !isWa;
+    if (!isWa && whatsappInput) {
+      whatsappInput.classList.remove("is-valid", "is-invalid");
+      const err = document.getElementById("whatsapp-error");
+      if (err) err.textContent = "";
+    }
+  });
+
+  whatsappInput?.addEventListener("input", checkWhatsapp);
   nameInput.addEventListener("input", checkName);
   emailInput.addEventListener("input", checkEmail);
   serviceSelect.addEventListener("change", checkService);
@@ -685,7 +662,7 @@ function initContactForm() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const valid =
-      checkName() & checkEmail() & checkService() & checkMessage();
+      checkName() & checkEmail() & checkService() & checkWhatsapp() & checkMessage();
 
     if (!valid) {
       form.querySelector(".is-invalid")?.focus();
@@ -695,12 +672,15 @@ function initContactForm() {
     const name = nameInput.value.trim();
     const email = emailInput.value.trim();
     const service = serviceSelect.value.trim();
+    const replyChannel = replyChannelSelect?.value || "Email";
+    const clientWhatsapp =
+      replyChannel === "WhatsApp" && whatsappInput ? whatsappInput.value.trim() : "";
     const message = messageInput.value.trim();
     const wantsAudit = Boolean(auditCheckbox?.checked);
 
     const subject = encodeURIComponent(`Project Inquiry: ${service} — ${name}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nService: ${service}\nFree 2-Min Video Audit: ${wantsAudit ? "Yes, requested" : "No"}\n\nDetails:\n${message}`
+      `Name: ${name}\nEmail: ${email}\nService: ${service}\nPreferred Reply Channel: ${replyChannel}${clientWhatsapp ? `\nClient WhatsApp: ${clientWhatsapp}` : ""}\nFree 2-Min Video Audit: ${wantsAudit ? "Yes, requested" : "No"}\n\nDetails:\n${message}`
     );
 
     if (mailtoFallback) {
@@ -708,9 +688,13 @@ function initContactForm() {
     }
 
     if (confirmedText) {
+      const replyNote =
+        replyChannel === "WhatsApp" && clientWhatsapp
+          ? ` We will reply on your WhatsApp (${clientWhatsapp}) or email.`
+          : "";
       confirmedText.textContent = wantsAudit
-        ? `Thanks, ${name}. Your inquiry for ${service} (including your free 2-minute video audit request) is validated and ready to send to rehan.techhub0@gmail.com.`
-        : `Thanks, ${name}. Your inquiry for ${service} is validated and ready to send to rehan.techhub0@gmail.com.`;
+        ? `Thanks, ${name}. Your inquiry for ${service} (with free 2-minute video audit) is validated.${replyNote}`
+        : `Thanks, ${name}. Your inquiry for ${service} is validated.${replyNote}`;
     }
 
     form.hidden = true;
@@ -719,11 +703,13 @@ function initContactForm() {
 
   resetBtn?.addEventListener("click", () => {
     form.reset();
-    [nameInput, emailInput, serviceSelect, messageInput].forEach((el) => {
+    if (whatsappWrap) whatsappWrap.hidden = true;
+    [nameInput, emailInput, serviceSelect, whatsappInput, messageInput].forEach((el) => {
+      if (!el) return;
       el.classList.remove("is-valid", "is-invalid");
       el.removeAttribute("aria-invalid");
     });
-    ["full-name-error", "email-error", "service-error", "message-error"].forEach(
+    ["full-name-error", "email-error", "service-error", "whatsapp-error", "message-error"].forEach(
       (id) => {
         const el = document.getElementById(id);
         if (el) el.textContent = "";
