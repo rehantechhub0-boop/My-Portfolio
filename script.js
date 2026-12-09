@@ -8,6 +8,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initBouncingBubbles();
+  initTypingRole();
   initMobileOverlay();
   initScrollSpy();
   initScrollReveal();
@@ -94,6 +95,58 @@ function initBouncingBubbles() {
   };
 
   requestAnimationFrame(tick);
+}
+
+/* --------------------------------------------------------------------------
+ * 0B. HERO FUTURISTIC TYPING ROLE
+ * -------------------------------------------------------------------------- */
+function initTypingRole() {
+  const el = document.getElementById("typing-role");
+  if (!el) return;
+
+  const roles = [
+    "Digital Marketing Specialist",
+    "WordPress & Custom Web Builder",
+    "Google & Meta Ads Strategist",
+  ];
+
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (prefersReduced) {
+    el.textContent = roles[0];
+    return;
+  }
+
+  let roleIdx = 0;
+  let charIdx = roles[0].length;
+  let deleting = true;
+
+  const tick = () => {
+    const word = roles[roleIdx];
+    if (deleting) {
+      charIdx--;
+      el.textContent = word.slice(0, charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        setTimeout(tick, 320);
+        return;
+      }
+      setTimeout(tick, 35);
+    } else {
+      charIdx++;
+      el.textContent = word.slice(0, charIdx);
+      if (charIdx === word.length) {
+        deleting = true;
+        setTimeout(tick, 1700);
+        return;
+      }
+      setTimeout(tick, 65);
+    }
+  };
+
+  setTimeout(tick, 1700);
 }
 
 /* --------------------------------------------------------------------------

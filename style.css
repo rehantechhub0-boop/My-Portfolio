@@ -1,42 +1,44 @@
 /* ==========================================================================
-   MUHAMMAD REHAN PORTFOLIO — EDITORIAL STUDIO THEME & 60 FPS ANIMATIONS
-   Finalized Theme: Warm Off-White (#F4F3EF), Pitch Black (#0D0D0D),
-   Pure White Cards (#FFFFFF), and Sharp Vermilion Orange (#EA580C).
+   MUHAMMAD REHAN PORTFOLIO — FUTURISTIC CYBER-GLASS UI & 60 FPS ANIMATIONS
+   Deep Space Void (#030408), Luminous Glass Bento (#0B0E17 / #101420),
+   Cyber Cyan (#22D3EE) & Electric Violet (#818CF8) Dual-Neon Accents.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. DESIGN TOKENS (EDITORIAL STUDIO)
+   1. DESIGN TOKENS (FUTURISTIC CYBER-GLASS)
    -------------------------------------------------------------------------- */
 :root {
-  --bg-canvas: #f4f3ef;
-  --bg-card: #ffffff;
-  --bg-inset: #eeede8;
-  --text-primary: #0d0d0d;
-  --text-muted: #52525b;
-  --accent: #ea580c;
-  --accent-hover: #c2410c;
-  --accent-soft: rgba(234, 88, 12, 0.1);
-  --accent-ink: #ffffff;
-  --border: rgba(13, 13, 13, 0.1);
+  --bg-canvas: #030408;
+  --bg-card: #0c101b;
+  --bg-inset: #070a12;
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #22d3ee;
+  --accent-secondary: #818cf8;
+  --accent-hover: #06b6d4;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent-gradient: linear-gradient(135deg, #22d3ee 0%, #818cf8 55%, #c084fc 100%);
+  --accent-ink: #030712;
+  --border: rgba(255, 255, 255, 0.09);
 
-  /* Bold dark editorial contrast pill */
-  --nav-bg: #0d0d0d;
-  --nav-text: #ffffff;
-  --nav-muted: #a1a1aa;
-  --nav-active-bg: rgba(255, 255, 255, 0.12);
+  /* Translucent Cyber-Glass Navbar Pill */
+  --nav-bg: rgba(9, 12, 20, 0.86);
+  --nav-text: #f8fafc;
+  --nav-muted: #94a3b8;
+  --nav-active-bg: rgba(34, 211, 238, 0.14);
   --nav-border: rgba(255, 255, 255, 0.12);
-  --nav-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.35);
+  --nav-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.8);
 
-  --overlay-bg: rgba(244, 243, 239, 0.98);
-  --portrait-bg: #18181b;
+  --overlay-bg: rgba(3, 4, 8, 0.97);
+  --portrait-bg: #080b13;
 
   --status-green: #10b981;
-  --error-red: #dc2626;
+  --error-red: #f87171;
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
-  --radius-bento: 20px;
-  --radius-inner: 12px;
+  --radius-bento: 22px;
+  --radius-inner: 14px;
   --container-max: 1180px;
   --ease-fast: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -68,8 +70,21 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   1B. FLOATING GRADIENT BUBBLES BACKGROUND (GPU TRANSFORM-ONLY, ZERO BLUR)
+   1B. FUTURISTIC CYBER GRID & BOUNCING NEON PLASMA ORBS (ZERO BLUR, 60 FPS)
    -------------------------------------------------------------------------- */
+.cyber-grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 50% 25%, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 50% 25%, #000 30%, transparent 85%);
+}
+
 .bg-bubbles {
   position: fixed;
   inset: 0;
@@ -87,45 +102,45 @@ body {
 }
 
 .bubble-1 {
-  width: 420px;
-  height: 420px;
+  width: 440px;
+  height: 440px;
   background: radial-gradient(
     circle,
-    rgba(234, 88, 12, 0.28) 0%,
-    rgba(245, 158, 11, 0.14) 45%,
+    rgba(34, 211, 238, 0.24) 0%,
+    rgba(6, 182, 212, 0.1) 45%,
     transparent 72%
   );
 }
 
 .bubble-2 {
-  width: 360px;
-  height: 360px;
+  width: 390px;
+  height: 390px;
   background: radial-gradient(
     circle,
-    rgba(249, 115, 22, 0.26) 0%,
-    rgba(251, 146, 60, 0.12) 45%,
+    rgba(129, 140, 248, 0.24) 0%,
+    rgba(99, 102, 241, 0.1) 45%,
     transparent 72%
   );
 }
 
 .bubble-3 {
-  width: 340px;
-  height: 340px;
+  width: 360px;
+  height: 360px;
   background: radial-gradient(
     circle,
-    rgba(14, 165, 233, 0.22) 0%,
-    rgba(56, 189, 248, 0.08) 45%,
+    rgba(192, 132, 252, 0.2) 0%,
+    rgba(168, 85, 247, 0.08) 45%,
     transparent 72%
   );
 }
 
 .bubble-4 {
-  width: 280px;
-  height: 280px;
+  width: 300px;
+  height: 300px;
   background: radial-gradient(
     circle,
-    rgba(234, 88, 12, 0.24) 0%,
-    rgba(245, 158, 11, 0.1) 45%,
+    rgba(34, 211, 238, 0.18) 0%,
+    rgba(129, 140, 248, 0.08) 45%,
     transparent 72%
   );
 }
@@ -196,7 +211,10 @@ h4 {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
-  color: var(--accent);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .eyebrow {
@@ -223,8 +241,9 @@ h4 {
    -------------------------------------------------------------------------- */
 .bento-card {
   position: relative;
-  background-color: var(--bg-card);
+  background: linear-gradient(145deg, rgba(16, 20, 32, 0.92), rgba(9, 11, 18, 0.96));
   border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   border-radius: var(--radius-bento);
   overflow: hidden;
   transition: transform 0.22s var(--ease-fast), border-color 0.22s var(--ease-fast);
@@ -232,7 +251,7 @@ h4 {
 
 .bento-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(234, 88, 12, 0.3);
+  border-color: rgba(34, 211, 238, 0.42);
 }
 
 .bento-12 {
@@ -260,13 +279,13 @@ h4 {
   gap: 8px;
   padding: 9px 18px;
   border-radius: 999px;
-  background-color: var(--accent);
+  background: var(--accent-gradient);
   color: var(--accent-ink);
   font-size: 0.86rem;
   font-weight: 700;
   border: none;
   cursor: pointer;
-  transition: transform 0.2s ease-out, opacity 0.2s ease-out, background-color 0.2s ease-out;
+  transition: transform 0.2s ease-out, opacity 0.2s ease-out;
 }
 
 .btn-accent-lg {
@@ -276,7 +295,7 @@ h4 {
 
 .btn-accent-pill:hover,
 .btn-accent-lg:hover {
-  background-color: var(--accent-hover);
+  opacity: 0.92;
   transform: translateY(-2px);
 }
 
@@ -505,7 +524,34 @@ h4 {
 .hero-h1 {
   font-size: clamp(2.4rem, 4.4vw, 3.6rem);
   font-weight: 700;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
+}
+
+.hero-role-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 16px;
+  min-height: 1.6em;
+}
+
+.role-tag {
+  color: var(--accent-secondary);
+}
+
+.typing-caret {
+  color: var(--accent);
+  animation: blinkCaret 0.8s steps(2, start) infinite;
+}
+
+@keyframes blinkCaret {
+  to {
+    opacity: 0;
+  }
 }
 
 .hero-bio {
@@ -563,6 +609,32 @@ h4 {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--accent);
+}
+
+.portrait-hud-pill {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(3, 4, 8, 0.78);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  color: #e2e8f0;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
 }
 
 .portrait-caption {
@@ -1335,11 +1407,12 @@ h4 {
   margin-top: 8px;
 }
 
-/* Featured Dark Editorial Card */
+/* Featured Futuristic Neon-Bordered Card */
 .package-featured {
-  background-color: #0d0d0d;
-  border-color: #0d0d0d;
-  color: #a1a1aa;
+  background: linear-gradient(155deg, rgba(17, 24, 44, 0.96), rgba(9, 12, 24, 0.98));
+  border-color: rgba(34, 211, 238, 0.48);
+  box-shadow: inset 0 1px 0 rgba(34, 211, 238, 0.25);
+  color: var(--text-muted);
 }
 
 .package-featured h3,
@@ -1349,6 +1422,16 @@ h4 {
 
 .package-featured .package-list {
   border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.package-hot-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: rgba(34, 211, 238, 0.16);
+  color: var(--accent);
+  border: 1px solid rgba(34, 211, 238, 0.4);
 }
 
 /* --------------------------------------------------------------------------
@@ -1394,8 +1477,8 @@ h4 {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #0d0d0d;
-  color: #ffffff;
+  background: var(--accent-gradient);
+  color: #030712;
   font-family: var(--font-display);
   font-size: 0.84rem;
   font-weight: 700;
